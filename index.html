@@ -159,13 +159,19 @@
         margin-bottom: 1.5rem;
     }
 
-    .element input, select {
+    .element input, select, textarea {
         width: 100%;
         font-family: 'Montserrat', sans-serif;
         padding: .5rem;
         border: 0;
         border-bottom: 1px solid #b7b7b7;
         /* border-radius: .3rem; */
+    }
+
+    textarea {
+        resize: vertical;
+        font-size: 1rem;
+        line-height: 1.5;
     }
 
     .form-buttons {
@@ -211,9 +217,30 @@
         display: inline;
     }
 
-    @media (min-width: 768px) {
+    .reply-button {
+        padding: .5rem;
+        margin: .5rem 0.5rem .5rem 0;
+        color: #535353;
+        border: 1px solid #b7b7b7;
+        border-radius: .3rem;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 200ms ease;
+        background-color: #bbff99;
+        background: linear-gradient(131deg, #bbff99, #ffec99, #ff9999);
+        background-size: 600% 600%;
+    }
 
-        [type="submit"] {
+    .reply-button:hover, .reply-button:focus {
+        animation: AnimationName 2s ease infinite;
+        color: #202020;
+        transition: all 200ms ease;
+    }
+
+    @media (min-width: 768px) {
+        .reply-button {
             max-width: 30%;
         }
     }
@@ -222,6 +249,9 @@
 <script>
     window.addEventListener("load", function() {
   const form = document.getElementById('rsvp-form');
+  const replyButton = document.querySelector('.reply-button');
+  const commentField = document.getElementById('guestComment');
+
   form.addEventListener("submit", function(e) {
     e.preventDefault();
     const data = new FormData(form);
@@ -233,6 +263,11 @@
     .then(() => {
       alert("Thank you for your RSVP! We'll email you soon to confirm.");
     })
+  });
+
+  replyButton.addEventListener("click", function(e) {
+    e.preventDefault();
+    commentField.focus();
   });
 });
 
@@ -267,8 +302,13 @@
                     <option>7</option>
                 </select>
             </div>
+            <div class="element">
+                <label for="guestComment">Message (optional)</label>
+                <textarea id="guestComment" name="Comment" rows="4"></textarea>
+            </div>
             <div class="form-buttons">
                 <button class="the-big-button" type="submit"><span class="normal-text">Send RSVP</span><span class="sent-text">RSVP Sent!</span></button>
+                <button class="reply-button" type="button">Reply with Comment</button>
             </div>
         </form>
     </main>
