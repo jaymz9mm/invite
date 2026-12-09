@@ -168,6 +168,26 @@
         /* border-radius: .3rem; */
     }
 
+    .element input[type="checkbox"] {
+        width: auto;
+        border: none;
+        padding: 0;
+        margin-right: .5rem;
+        cursor: pointer;
+    }
+
+    .element.checkbox-element {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .element.checkbox-element label {
+        margin-bottom: 0;
+        display: inline;
+        margin-left: 0;
+    }
+
     .form-buttons {
         display: flex;
         justify-content: flex-end;
@@ -266,6 +286,10 @@
                     <option>6</option>
                     <option>7</option>
                 </select>
+            </div>
+            <div class="element checkbox-element">
+                <input type="checkbox" id="hasPet" name="Pet">
+                <label for="hasPet">I have a pet</label>
             </div>
             <div class="form-buttons">
                 <button class="the-big-button" type="submit"><span class="normal-text">Send RSVP</span><span class="sent-text">RSVP Sent!</span></button>
