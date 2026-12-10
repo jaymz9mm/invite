@@ -211,9 +211,35 @@
         display: inline;
     }
 
+    .decline-button {
+        padding: .5rem;
+        margin: .5rem 0.5rem .5rem 0;
+        color: #535353;
+        border: 1px solid #b7b7b7;
+        border-radius: .3rem;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 200ms ease;
+        background-color: #ff9999;
+        background: linear-gradient(131deg, #ff9999, #ffb3b3, #ff8080);
+        background-size: 600% 600%;
+    }
+
+    .decline-button:hover, .decline-button:focus {
+        animation: AnimationName 2s ease infinite;
+        color: #202020;
+        transition: all 200ms ease;
+    }
+
     @media (min-width: 768px) {
 
         [type="submit"] {
+            max-width: 30%;
+        }
+
+        .decline-button {
             max-width: 30%;
         }
     }
@@ -222,16 +248,29 @@
 <script>
     window.addEventListener("load", function() {
   const form = document.getElementById('rsvp-form');
+  const declineBtn = document.getElementById('declineBtn');
+  const responseField = document.getElementById('responseField');
+
+  declineBtn.addEventListener("click", function(e) {
+    e.preventDefault();
+    responseField.value = "No";
+    form.dispatchEvent(new Event('submit'));
+  });
+
   form.addEventListener("submit", function(e) {
     e.preventDefault();
     const data = new FormData(form);
     const action = e.target.action;
+    const isDecline = responseField.value === "No";
     fetch(action, {
       method: 'POST',
       body: data,
     })
     .then(() => {
-      alert("Thank you for your RSVP! We'll email you soon to confirm.");
+      const message = isDecline 
+        ? "Thank you for letting us know. We'll miss you!"
+        : "Thank you for your RSVP! We'll email you soon to confirm.";
+      alert(message);
     })
   });
 });
@@ -267,7 +306,9 @@
                     <option>7</option>
                 </select>
             </div>
+            <input type="hidden" name="Response" id="responseField" value="Yes">
             <div class="form-buttons">
+                <button class="decline-button" type="button" id="declineBtn"><span class="normal-text">Can't Make It</span><span class="sent-text">Declined!</span></button>
                 <button class="the-big-button" type="submit"><span class="normal-text">Send RSVP</span><span class="sent-text">RSVP Sent!</span></button>
             </div>
         </form>
